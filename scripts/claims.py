@@ -126,6 +126,13 @@ def main():
              z_all=[min(r["z_exponent_integrated"] for r in tw["twin"]), max(r["z_exponent_integrated"] for r in tw["twin"])]),
         "results/trackb_twin.json")
 
+    if (RES / "sources_check.json").exists():
+        sc = load("sources_check.json")
+        add("sources", "live literature check through Valency MCP Bond: sources, resolve, DOI matches, our authors on record, found again, problems",
+            dict(checked=sc["checked"], sources=sc["sources"], resolve=sc["resolve"], doi_matches=sc["doi_matches"],
+                 our_authors=sc["our_authors_all_on_record"], found_again=sc["found_again_by_stored_search"],
+                 ranks=[r["rank_in_search"] for r in sc["rows"]], problems=sc["attribution_problems"], log_intact=sc["log_intact"]),
+            "results/sources_check.json, results/sources_ledger.jsonl")
     out = {c["key"]: c for c in CLAIMS}
     (RES / "claims.json").write_text(json.dumps(out, indent=1) + "\n")
     for c in CLAIMS:

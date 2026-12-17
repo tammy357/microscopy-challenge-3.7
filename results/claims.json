@@ -386,5 +386,32 @@
    ]
   },
   "source": "results/trackb_twin.json"
+ },
+ "sources": {
+  "key": "sources",
+  "claim": "live literature check through Valency MCP Bond: sources, resolve, DOI matches, our authors on record, found again, problems",
+  "value": {
+   "checked": "2026-12-17T15:57:26Z",
+   "sources": 4,
+   "resolve": 4,
+   "doi_matches": 4,
+   "our_authors": 4,
+   "found_again": 4,
+   "ranks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "problems": {
+    "2006.10267": {
+     "challenge 2.2 README": [
+      "Valleti"
+     ]
+    }
+   },
+   "log_intact": true
+  },
+  "source": "results/sources_check.json, results/sources_ledger.jsonl"
  }
 }

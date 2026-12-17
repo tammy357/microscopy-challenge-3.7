@@ -225,8 +225,10 @@ cite, with the authors we name, and does the search stored beside it still find 
 copied: the challenge 2.2 README credits the dataset's paper to Valleti, Ziatdinov and Kalinin, but its arXiv and PubMed records list
 Kalinin, Dyck, Jesse and Ziatdinov, and we now cite them. Reading the paper itself (arXiv:2006.10267) confirmed the settings above,
 and its figure captions give the 16 nm image size behind the label. The lookups we made while writing are in
-[`results/sources_lookup.json`](results/sources_lookup.json) with Valency's request ids; `python -m calib37.sources` repeats them live
-and writes a hash-chained log.
+[`results/sources_lookup.json`](results/sources_lookup.json) with Valency's request ids. Run live from this code on
+2026-12-17 (8 calls through Valency MCP Bond, [`results/sources_check.json`](results/sources_check.json)): all 4 of 4
+sources resolve to the DOI we cite, with every author we name on the record; each is found first by the search stored beside it; the
+challenge 2.2 attribution fails on Valleti; and the hash-chained log is intact.
 
 ## Cross-examination: what a calibration with this twin gets wrong (track B, by simulation)
 
