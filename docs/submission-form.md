@@ -22,6 +22,9 @@ aberration, pre-registration, twin fidelity, uncertainty calibration, graphene, 
 **Public code link**
 https://github.com/tammy357/microscopy-challenge-3.7 (link the final commit)
 
+**Live page**
+https://tammy357.github.io/microscopy-challenge-3.9/court/#calib (the calibration tab of the Referee Court)
+
 **Track A answer**
 mystery-A.profile.json in the repository
 
