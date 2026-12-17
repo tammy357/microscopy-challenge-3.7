@@ -6,7 +6,13 @@ Entry for challenge 3.7, TEM/STEM Instrument Calibration, at the Machine Learnin
 companion to our 3.9 entry, [Twin Referee](https://github.com/tammy357/microscopy-challenge-3.9), which audited the physics of the same
 digital twin, and it uses what that audit found.
 
-**Our answer for track A is [`mystery-A.profile.json`](mystery-A.profile.json).**
+**Our answer for track A is [`mystery-A.profile.json`](mystery-A.profile.json).** For track B on real data, what a profile can hold
+is in [`trackb-graphene.profile.json`](trackb-graphene.profile.json), and what it cannot is in the issue drafts.
+
+**See it in your browser:** the [calibration tab of the Referee Court](https://tammy357.github.io/microscopy-challenge-3.9/court/#calib),
+a static page from our 3.9 entry, shows the answer with its uncertainties, lets you walk along the curve the data cannot see, and plots
+the cache trap, all from the recorded results here. Or run everything in Colab:
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tammy357/microscopy-challenge-3.7/blob/main/notebooks/calibrate_mystery_A.ipynb)
 
 ## In short
 
