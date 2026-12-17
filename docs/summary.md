@@ -3,7 +3,8 @@
 ## Reading a microscope from half a megabyte of images, and saying honestly what those images cannot tell
 
 **Challenge 3.7, TEM/STEM Instrument Calibration. Machine Learning for Microscopy Hackathon 3.**\
-Code, data and results: <https://github.com/tammy357/microscopy-challenge-3.7>
+Code, data and results: <https://github.com/tammy357/microscopy-challenge-3.7>\
+Try it in your browser: <https://tammy357.github.io/microscopy-challenge-3.9/court/#calib>
 
 ### Why
 
