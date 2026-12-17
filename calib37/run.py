@@ -77,7 +77,7 @@ def clean_profile(profile, name):
     keep["name"] = name
     keep["calibrated"] = {}
     for k in ("magCal", "camLCal", "scanAspect", "ellip", "sourceSize", "CsUnc", "Cc", "dE", "convTEM"):
-        keep[k] = round(float(keep[k]), 5)
+        keep[k] = round(float(keep[k]), 6)
     for k in ("ellipAng", "scanShear"):
         keep[k] = round(float(keep[k]), 3)
     return keep

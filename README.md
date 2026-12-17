@@ -45,7 +45,7 @@ the cache trap, all from the recorded results here. Or run everything in Colab:
 | Cc | 1.894 mm | not identifiable, see below | the point on the curve of constant D with the best expected score |
 | dE | 0.495 eV | not identifiable, see below | as for Cc |
 | convTEM | 0.1053 mrad | 0.0007 mrad | TEM focal series |
-| magCal | 0.96871 | 0.000004 | TEM focal series and HAADF-STEM together |
+| magCal | 0.968706 | 0.000004 | TEM focal series and HAADF-STEM together |
 | camLCal | 1.04704 | 0.00002 | gold diffraction |
 | ellip | 0.03391 | 0.00004 | gold diffraction |
 | ellipAng | 24.07° | 0.04° | gold diffraction |
