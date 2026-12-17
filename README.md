@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="72" alt="Twin Referee logo: a lens focusing an electron beam that is drawn as a tick">
+
 # Calibrate, then cross-examine
 
 **Reading a microscope from half a megabyte of images, and saying honestly what those images cannot tell.**
@@ -20,7 +22,8 @@ check the literature that track B leans on ([`calib37/sources.py`](calib37/sourc
 
 **See it in your browser:** the [calibration tab of the Referee Court](https://tammy357.github.io/microscopy-challenge-3.9/court/#calib),
 a static page from our 3.9 entry, shows the answer with its uncertainties, lets you walk along the curve the data cannot see, and plots
-the cache trap, all from the recorded results here. Or run everything in Colab:
+the cache trap, all from the recorded results here. Its "Ask the record" box finds the answer to a question in plain words, such as
+"why can't Cc and dE be recovered?", among those results. Or run everything in Colab:
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tammy357/microscopy-challenge-3.7/blob/main/notebooks/calibrate_mystery_A.ipynb)
 
 ## In short
