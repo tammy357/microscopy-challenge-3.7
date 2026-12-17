@@ -21,5 +21,33 @@
  "CsUnc": 2.326709,
  "corrector": true,
  "convTEM": 0.105308,
- "calibrated": {}
+ "calibrated": {
+  "lattice": {
+   "magCal": 0.9687058141721645,
+   "scanAspect": 1.0395912670094307,
+   "scanShear": -0.686,
+   "d": 3.905,
+   "source": "mystery-A: HAADF-STEM of SrTiO3 [001] and TEM focal series of Au, fitted by simulation (calib37)",
+   "when": "2026-12-17T15:09:54+00:00",
+   "u": {
+    "magCal": 3.6345120563736214e-06,
+    "scanAspect": 1.9332771733043945e-05,
+    "scanShear": 0.0010740689682732965
+   },
+   "certificate": "docs/calibration-certificate.md"
+  },
+  "rings": {
+   "camLCal": 1.047043,
+   "ellip": 0.033909,
+   "ellipAng": 24.075,
+   "source": "mystery-A: selected-area diffraction of Au, fitted by simulation (calib37)",
+   "when": "2026-12-17T15:09:54+00:00",
+   "u": {
+    "camLCal": 2.3498051750792526e-05,
+    "ellip": 4.464599017319256e-05,
+    "ellipAng": 0.037718607876475095
+   },
+   "certificate": "docs/calibration-certificate.md"
+  }
+ }
 }

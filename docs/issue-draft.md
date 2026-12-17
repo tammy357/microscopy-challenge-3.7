@@ -62,7 +62,7 @@ HAADF from 80 mrad), measured with the same code on the real frames and on TEM-v
 - Scan distortion: aspect 0.9625 ± 0.0068 and shear -0.77 ± 0.44° from frame to frame (33.5 s frames),
   more than the challenge's tolerances; a profile holds one value of each.
 
-**Data and settings.** `3DStack13-1-exp.npy` and `3DStack13-1-coord.npy` from challenge 2.2 (Valleti, Ziatdinov and Kalinin,
+**Data and settings.** `3DStack13-1-exp.npy` and `3DStack13-1-coord.npy` from challenge 2.2 (Kalinin, Dyck, Jesse and Ziatdinov,
 Sci. Adv. 7, eabd5084, 2021). Note for the dataset too: graphene's bonds put these 512-pixel frames at 0.1582 Å per pixel,
 an 8.1 nm field, not the 16 nm stated in the challenge notebook.
 
@@ -70,6 +70,11 @@ an 8.1 nm field, not the 16 nm stated in the challenge notebook.
 `gr`, kV 80, corrector on, HAADF, the default profile with source sizes 0.05 to 1.2 Å).
 
 **Evidence.** `results/trackb.json`, `results/trackb_twin.json`, `docs/trackb.png`.
+
+**Literature.** Treacy (Microscopy and Microanalysis, 2011, doi:10.1017/S1431927611012074) found that measured ADF exponents of light
+atoms, including Krivanek et al. (Nature 464, 571, 2010), fall below the elastic-scattering prediction, and proposed inelastic
+scattering into the detector as the cause. The real exponent here (1.38) is lower than TEM-view's (1.71 to 1.74), which fits that
+picture; whether TEM-view's HAADF signal includes an inelastic part is worth checking.
 
 ---
 

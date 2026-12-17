@@ -41,11 +41,11 @@ profile a working twin of the instrument.
 
 ### A trap in the twin, found by our own synthetic test
 
-Our first answer recovered magCal and scanAspect on synthetic instruments only to between 1e-4 and 4e-4, and on one of them the misfit
+Our first answer recovered magCal and scanAspect on synthetic instruments with errors of up to 4e-4, and on one of them the misfit
 at the true answer was lower than at ours. The cause is in TEM-view: it caches each projected potential under a key that rounds the
 pixel size to 1e-4 Å, so in one session an image at a new magnification reuses the potential of an earlier one within about 1.1e-4.
 **The same settings give a different image depending on what was simulated before.** Across magnification the misfit then jumps and
-freezes, with a floor 1e-4 wide around the truth, and a local optimiser stops on whichever step edge it meets. With a fresh process for
+freezes, with a floor about 1e-4 wide that contains the truth, and a local optimiser stops on whichever step edge it meets. With a fresh process for
 every value it is a smooth parabola with its minimum at the truth. Our final pipeline does that, and the focal series then pins magCal
 to 4 parts per million, the same from TEM alone as from both image types. Ordinary use never meets this; calibration does. For TEM-view
 the fix is one line, and it is drafted as an issue.
@@ -59,17 +59,17 @@ Six synthetic mystery instruments, drawn at random from the allowed ranges, were
 and a median of 99.7; the magnification comes back within 5e-6 of the truth (up to 3.6e-4 before). convTEM is the weakest of the nine
 (median 91), because it reaches the images only through a weak coherence envelope, and its reported uncertainty says so. The
 uncertainties are honest: over 54 identifiable values the error divided by our standard deviation has a root-mean-square of 0.96, with
-36 within one standard deviation and all within two. Cc and dE are a lottery (median scores 22 and 13), as they must be. We expect mystery-A to score about 85.
+36 within one standard deviation and all within two. Cc and dE are a lottery (median scores 22 and 13), as they must be. We expect mystery-A to score about 85. A calibration certificate, written in the form ISO/IEC 17025 asks for (not an accredited one), gives every value with its expanded uncertainty (k = 2), its uncertainty budget, its traceability to the reference lattices, the results before and after our adjustment and the known biases on a real instrument; the submitted profile carries TEM-view's own calibration records, so TEM-view marks those values as measured from data.
 
 ### Track B on real data: the organisers' own graphene video
 
 For real data we used the HAADF-STEM video of Si-doped graphene shipped for challenge 2.2 (Nion UltraSTEM 200, 100 kV, 30 mrad,
-HAADF from 80 mrad; Valleti, Ziatdinov and Kalinin, *Sci. Adv.* 2021), with graphene's 1.42 Å bonds as the ruler. The frames cover
+HAADF from 80 mrad; Kalinin, Dyck, Jesse and Ziatdinov, *Sci. Adv.* 2021), with graphene's 1.42 Å bonds as the ruler. The frames cover
 8.1 nm, not the 16 nm they are labelled with; the scan distortion (aspect 0.963 ± 0.007, shear −0.77 ± 0.44°) changes from frame to
 frame by more than the challenge's tolerances, partly because of drift during each 33.5 s frame; a carbon column is 0.807 ± 0.019 Å
 wide; and Si is 3.2 times as bright as C (Z exponent 1.38 ± 0.04, 842 Si atoms). Measured the same way, TEM-view's own Si-doped graphene
 cannot be as sharp at any source size (0.86 Å at the smallest), its Si is too bright (exponent 1.71 to 1.74), and it cannot run at 100 kV
-or set its detector independently of the convergence angle. What a profile can hold is in `trackb-graphene.profile.json`.
+or set its detector independently of the convergence angle. What a profile can hold is in `trackb-graphene.profile.json`. Our code checks the literature behind track B through Valency MCP Bond. That check found that the challenge 2.2 README credits the dataset's paper to the wrong authors, and the literature offers a reason the real exponent is low: Treacy (2011) traced the low dark-field exponents measured for light atoms to inelastic scattering into the detector.
 
 ### Cross-examination (track B, by simulation)
 

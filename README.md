@@ -9,6 +9,15 @@ digital twin, and it uses what that audit found.
 **Our answer for track A is [`mystery-A.profile.json`](mystery-A.profile.json).** For track B on real data, what a profile can hold
 is in [`trackb-graphene.profile.json`](trackb-graphene.profile.json), and what it cannot is in the issue drafts.
 
+**A calibration certificate:** [`docs/calibration-certificate.md`](docs/calibration-certificate.md) states every value with its
+expanded uncertainty, its uncertainty budget, what it is traceable to, the results before and after our adjustment, and the known
+biases on a real instrument, in the form ISO/IEC 17025 asks of a calibration certificate (it is not an accredited calibration). The
+submitted profile also carries TEM-view's own calibration records, with their uncertainties, so TEM-view marks those values as
+measured from data.
+
+Built with Claude (Anthropic), which wrote the code and ran the fits, and Valency MCP Bond, which this repository's own code calls to
+check the literature that track B leans on ([`calib37/sources.py`](calib37/sources.py)).
+
 **See it in your browser:** the [calibration tab of the Referee Court](https://tammy357.github.io/microscopy-challenge-3.9/court/#calib),
 a static page from our 3.9 entry, shows the answer with its uncertainties, lets you walk along the curve the data cannot see, and plots
 the cache trap, all from the recorded results here. Or run everything in Colab:
@@ -110,7 +119,7 @@ organisers drew Cc and dE some other way, the expected score changes, and no met
 ## A trap in the twin, found by our own synthetic test
 
 Our first answer (commit `d92f655`) fitted the four STEM parameters with one simplex, in one long-lived TEM-view process. On synthetic
-instruments it recovered magCal and scanAspect only to between 1e-4 and 4e-4, much worse than the counting noise allows, and on one of
+instruments it recovered magCal and scanAspect with errors of up to 4e-4, much worse than the counting noise allows, and on one of
 them the misfit at the true answer was lower than at ours: the optimiser had stopped early. The cause was in TEM-view, not in the data.
 TEM-view caches each projected potential under a key that rounds the pixel size to 1e-4 Å (`maps()` in `js/sim.js`). In one session,
 an image at a new magnification reuses the potential built for an earlier one within about 1.1e-4 in magCal (4.5e-4 for the 5 nm STEM
@@ -119,7 +128,7 @@ field), so **the same settings give a different image depending on what was simu
 ![The TEM misfit against magnification, in one TEM-view process and with a fresh one for every value](docs/cache.png)
 
 *The same five TEM images of a synthetic instrument with a known answer (seed 11), compared with its noisy data across magnification.
-In one long-lived process, sweeping upwards, the misfit jumps and then freezes, with a floor 1e-4 wide around the true value; at the
+In one long-lived process, sweeping upwards, the misfit jumps and then freezes, with a floor about 1e-4 wide that contains the true value; at the
 same settings it differs from a fresh process's by up to 3000. With a fresh process for every value it is a smooth parabola with its
 minimum at the true value, rising by 28 for a change of 2e-5. [`scripts/cache_demo.py`](scripts/cache_demo.py) reproduces it in two
 minutes.*
@@ -156,7 +165,7 @@ and `_d2`).
 
 The cross-examination further down uses a stand-in for reality. For real data we used the HAADF-STEM video of Si-doped graphene
 that this hackathon already ships for challenge 2.2: 50 frames from a Nion UltraSTEM 200 at 100 kV, 30 mrad convergence, HAADF from
-80 mrad, 33.5 s per frame, with the authors' atom positions and C/Si labels (Valleti, Ziatdinov and Kalinin, *Science Advances* 7,
+80 mrad, 33.5 s per frame, with the authors' atom positions and C/Si labels (Kalinin, Dyck, Jesse and Ziatdinov, *Science Advances* 7,
 eabd5084, 2021; settings from the paper's methods). We chose it because its settings are published, it comes with labels, and
 graphene is a near-perfect internal standard: every C–C bond is 1.42 Å. It has limits, and we kept to them. There is no focal series,
 so it says nothing about Cs, Cc or the focal spread, and nobody knows its true source size, so we report what TEM-view would need to
@@ -169,9 +178,9 @@ match it rather than a "true" value. Code: [`calib37/trackb.py`](calib37/trackb.
 **What the real microscope did**, measured frame by frame, so that the spread between frames is the uncertainty:
 
 - **Scale.** The bonds put the pixel at 0.1582 Å, so the 512-pixel frames cover 8.1 nm, not the 16 nm the challenge
-  notebook gives. (The paper's figures are 16 nm wide; this stack may be a 512-pixel crop of 1024-pixel frames, which gives exactly
-  this scale.) Taken at its label, every distance in these frames would come out twice too large. This is what an internal standard is
-  for.
+  notebook gives. (The paper's figure captions give an image size of 16 nm and no pixel count. If its frames were 1024 pixels wide,
+  a 512-pixel crop would have 0.156 Å pixels, close to what we measure, but we cannot confirm that from the paper.) Taken at its
+  label, every distance in these frames would come out twice too large. This is what an internal standard is for.
 - **Scan distortion.** Aspect 0.9625 ± 0.0068 and shear -0.77 ± 0.44°, over
   the 32 frames whose bonds fit within 0.2 Å (the later frames are too disordered by the beam). The scatter between frames is
   larger than the challenge's own tolerances (0.005 and 0.3°): the specimen drifts during each 33.5 s frame, so a real "scan"
@@ -194,11 +203,24 @@ answers:
   against 3.2 (1.38) in reality, and the gap grows with the source size. Our 3.9 audit found TEM-view's
   Z-exponent of 1.61 within its pre-registered range for heavier atoms compared with each other; this real pair, a single Si
   against carbon at an 80 mrad inner angle, sits just below that range's lower limit of 1.4. The law was never meant for this pair, but
-  it is a reminder that a real exponent depends on the detector and the atoms compared.
+  it is a reminder that a real exponent depends on the detector and the atoms compared. The literature offers a reason the real
+  exponent is low: Treacy (*Microscopy and Microanalysis*, 2011) found that measured dark-field exponents of light atoms, including
+  the atom-by-atom measurements of Krivanek and colleagues (*Nature* 464, 571, 2010), fall systematically below the prediction for
+  elastic scattering, and proposed that inelastic scattering into the detector is the cause. TEM-view's steeper light-atom contrast
+  fits that picture; we have not checked in its code which kinds of scattering it counts.
 
 So for this real instrument TEM-view cannot reproduce the voltage, the detector geometry, the sharpness, the Si/C contrast or the
 frame-to-frame scan distortion, whatever its profile says. Each is a number with the code that measures it, and each is in the issue
-drafts.
+drafts. The values a profile can hold, with their uncertainties, are in the annex of the calibration certificate.
+
+**The literature, checked by code.** Every source track B leans on (the dataset's paper, graphene's bond length, and the two papers on
+light-atom contrast) is checked by [`calib37/sources.py`](calib37/sources.py) through Valency MCP Bond: does it resolve, to the DOI we
+cite, with the authors we name, and does the search stored beside it still find it? The attribution check caught a mistake we had
+copied: the challenge 2.2 README credits the dataset's paper to Valleti, Ziatdinov and Kalinin, but its arXiv and PubMed records list
+Kalinin, Dyck, Jesse and Ziatdinov, and we now cite them. Reading the paper itself (arXiv:2006.10267) confirmed the settings above,
+and its figure captions give the 16 nm image size behind the label. The lookups we made while writing are in
+[`results/sources_lookup.json`](results/sources_lookup.json) with Valency's request ids; `python -m calib37.sources` repeats them live
+and writes a hash-chained log.
 
 ## Cross-examination: what a calibration with this twin gets wrong (track B, by simulation)
 
@@ -263,6 +285,9 @@ python -m calib37.trackb                     # the real frames: scale, scan geom
 python -m calib37.trackb_twin                # the same measurements on TEM-view's own graphene
 python scripts/trackb_profile.py             # trackb-graphene.profile.json
 python scripts/figures.py
+python scripts/claims.py                     # recomputes every number the README and summary quote, and checks the text
+python scripts/certificate.py                # docs/calibration-certificate.md and the calibration records in the profile
+VALENCY_TOKEN=... python -m calib37.sources  # the literature checks, live through Valency MCP Bond (needs a Valency Hub token)
 ```
 
 Or open the notebook in Colab: [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tammy357/microscopy-challenge-3.7/blob/main/notebooks/calibrate_mystery_A.ipynb)
@@ -291,9 +316,11 @@ The cross-examination needs the repaired twin from the 3.9 repository: build it 
 
 ## How AI was used
 
-Claude (Anthropic, Opus 5.5) wrote the code and the text and ran the fits. The team chose the challenge and the approach, checked the
-results, and decided what to claim. Every number here is computed by the code in this repository from the organisers' data and
-TEM-view.
+Claude (Anthropic, Opus 5.5) wrote the code and the text and ran the fits. Valency MCP found and checked the literature: through the
+connector of the Claude session while writing, and through Valency MCP Bond from this repository's own code
+(`python -m calib37.sources`). The team chose the challenge and the approach, checked the results, and decided what to claim. Every
+number here is computed by the code in this repository from the organisers' data and TEM-view, and `scripts/claims.py` checks the
+numbers in this README and the summary against the results.
 
 ## Credits and licence
 

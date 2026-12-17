@@ -3,7 +3,7 @@
 Data: 50 frames of Si-doped graphene, Nion UltraSTEM 200 at 100 kV, nominal convergence semi-angle 30 mrad, HAADF inner angle
 80 mrad, about 33.5 s per frame, 512 x 512 pixels, with the atom positions and C/Si labels extracted by the authors. The challenge
 notebook gives a 16 nm field of view (0.3125 Å per pixel), which is taken as the nominal scale here; the graphene lattice says
-otherwise (see the report). Valleti, Ziatdinov and Kalinin, Science Advances 7, eabd5084 (2021), arXiv:2006.10267; mirrored
+otherwise (see the report). Kalinin, Dyck, Jesse and Ziatdinov, Science Advances 7, eabd5084 (2021), arXiv:2006.10267; mirrored
 for challenge 2.2 of this hackathon. `scripts/get_graphene.sh` fetches it.
 
 Three questions, each answered on every frame so that the spread between frames is the honest uncertainty:
@@ -172,7 +172,7 @@ def main():
                                              n=len(v)))([r[k] for r in (rs if rs is not None else good)])
     zs = [r["z"]["exponent"] for r in rows if r["z"]]
     zi = [r["z"]["exponent_integrated"] for r in rows if r["z"]]
-    out = dict(source="Valleti, Ziatdinov and Kalinin, Sci. Adv. 7, eabd5084 (2021); Nion UltraSTEM 200, 100 kV, 30 mrad, HAADF from 80 mrad",
+    out = dict(source="Kalinin, Dyck, Jesse and Ziatdinov, Sci. Adv. 7, eabd5084 (2021); Nion UltraSTEM 200, 100 kV, 30 mrad, HAADF from 80 mrad",
                frames=len(rows), geometry={k: stat(k) for k in ("magCal", "fov_nm", "scanAspect", "scanShear", "rotation_deg", "bond_rms_A")},
                z_exponent=dict(mean=float(np.mean(zs)), sd=float(np.std(zs, ddof=1)), n_frames=len(zs),
                                n_si=int(sum(r["z"]["n_si"] for r in rows if r["z"]))),

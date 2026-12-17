@@ -45,4 +45,5 @@ the geometry comes back right, but the focal spread comes out two and a half tim
 
 **[Screen: the Referee Court page, Calibration tab, moving the slider along the curve]**
 
-So with this twin, trust the geometry and check the coherence. Everything is open, and you can walk along that curve yourself.
+So with this twin, trust the geometry and check the coherence. Every value comes with an uncertainty you can check, in a
+calibration certificate, and you can walk along that curve yourself.
