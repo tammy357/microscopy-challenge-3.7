@@ -6,15 +6,15 @@ Calibrate, then cross-examine: reading a microscope's profile from TEM-view data
 **Problem number**
 3.7 (TEM/STEM Instrument Calibration)
 
-**Description** (453 characters; the limit is 500)
-We recover the mystery instrument by fitting every image pixel by pixel with TEM-view itself; what is left over is pure counting noise. Before fitting we predicted, then proved, that Cc and dE enter only through the focal spread (bit-identical images), so we report it and pick the Cc and dE with the best expected score. Calibrating data from our physics-repaired twin then shows which values a real microscope would get wrong: coherence, not geometry.
+**Description** (455 characters; the limit is 500)
+We fit every image pixel by pixel with TEM-view itself; the residual is pure counting noise. We predicted, then proved, that Cc and dE enter only through the focal spread, and found a trap: TEM-view's cache makes the same settings give different images after earlier ones. With a fresh twin, the uncertainties match the errors on synthetic data. Real graphene and our physics-repaired twin show what a real calibration gets wrong: coherence, not geometry.
 
 **Modality / theme tags**
 TEM/STEM, Digital Twin, Calibration, Uncertainty
 
 **Keywords**
 instrument calibration, digital twin, identifiability, simulation-based inference, Poisson likelihood, focal spread, chromatic
-aberration, pre-registration, twin fidelity
+aberration, pre-registration, twin fidelity, uncertainty calibration, graphene, HAADF-STEM
 
 **Number of team members**
 1
@@ -24,6 +24,13 @@ https://github.com/tammy357/microscopy-challenge-3.7 (link the final commit)
 
 **Track A answer**
 mystery-A.profile.json in the repository
+
+**Track B**
+Real data: trackb-graphene.profile.json and the "Track B on real data" section of the README (the challenge 2.2 graphene video).
+By simulation: the cross-examination section. Discrepancies drafted as TEM-view issues in docs/issue-draft.md.
+
+**Notebook**
+notebooks/calibrate_mystery_A.ipynb (opens in Colab)
 
 **Video**
 YouTube, unlisted

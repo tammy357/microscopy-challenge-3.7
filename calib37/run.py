@@ -35,12 +35,23 @@ def fit_all(data, base, log=print, curvature=True):
     prof = {**base, "camLCal": fd["camLCal"], "ellip": fd["ellip"], "ellipAng": fd["ellipAng"]}
     log(f"diffraction {time.time() - t0:.0f}s {fd}")
     fs = PX.fit_stem(data["stem"], prof)
-    out["stem"] = fs
     prof.update(magCal=fs["magCal"], scanAspect=fs["scanAspect"], scanShear=fs["scanShear"], sourceSize=fs["sourceSize"])
     log(f"stem {time.time() - t0:.0f}s {fs}")
     ft = PX.fit_tem(data["series"], prof, data["defoci"])
-    out["tem"] = ft
     log(f"tem {time.time() - t0:.0f}s {ft}")
+    # the magnification from both image types together, then the other parameters again at it (twice)
+    steps = []
+    for half in (1e-3, 5e-5):
+        tq = [ft["CsUnc"], ft["focal_spread_A"], ft["convTEM"]]
+        m, info = PX.refine_mag(data["series"], data["stem"], prof, data["defoci"], tq,
+                                [fs["magCal"], fs["scanAspect"], fs["scanShear"], fs["sourceSize"]], half)
+        prof["magCal"] = m
+        fs = PX.fit_stem(data["stem"], prof, x0=[m, fs["scanAspect"], fs["scanShear"], fs["sourceSize"]], fix_mag=True)
+        prof.update(scanAspect=fs["scanAspect"], scanShear=fs["scanShear"], sourceSize=fs["sourceSize"])
+        ft = PX.fit_tem(data["series"], prof, data["defoci"], x0=tq)
+        steps.append(info)
+        log(f"magnification {time.time() - t0:.0f}s {info} stem {fs} tem {ft}")
+    out["stem"], out["tem"], out["magnification_steps"] = fs, ft, steps
     sd = {}
     if curvature:
         f = lambda q: PX.diff_dev(data["diffraction"], base, q)
@@ -48,12 +59,9 @@ def fit_all(data, base, log=print, curvature=True):
         s, _ = PX.curvature_sd(f, [fd["camLCal"], e * math.cos(2 * a), e * math.sin(2 * a)], [2e-4, 4e-4, 4e-4])
         sd.update(camLCal=s[0], ellip=math.hypot(s[1], s[2]) / math.sqrt(2),
                   ellipAng=math.degrees(math.hypot(s[1], s[2]) / math.sqrt(2) / max(2 * e, 1e-9)))
-        f = lambda q: PX.stem_dev(data["stem"], prof, q)
-        s, _ = PX.curvature_sd(f, [fs["magCal"], fs["scanAspect"], fs["scanShear"], fs["sourceSize"]], [3e-4, 3e-4, 0.02, 0.01])
-        sd.update(magCal=s[0], scanAspect=s[1], scanShear=s[2], sourceSize=s[3])
-        f = lambda q: PX.tem_dev(data["series"], prof, data["defoci"], q)
-        s, _ = PX.curvature_sd(f, [ft["CsUnc"], ft["focal_spread_A"], ft["convTEM"]], [0.003, 0.5, 0.001])
-        sd.update(CsUnc=s[0], focal_spread_A=s[1], convTEM=s[2])
+        j, _ = PX.joint_sd(data["series"], data["stem"], prof, data["defoci"], [ft["CsUnc"], ft["focal_spread_A"], ft["convTEM"]],
+                           [fs["magCal"], fs["scanAspect"], fs["scanShear"], fs["sourceSize"]])
+        sd.update(j)
         log(f"curvature {time.time() - t0:.0f}s {sd}")
     D_sd = sd.get("focal_spread_A", 0.5)
     split = E.split_focal_spread(ft["focal_spread_A"], max(D_sd, 0.05), ALLOWED)

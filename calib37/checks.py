@@ -38,16 +38,18 @@ def main():
                            deviance=sum(PX.deviance(d, s) for d, s in zip(data["series"], sims))))
     out["cc_de"] = dict(ridge=ridge, across=across, max_abs_image_difference_same_D=float(np.abs(ref - alt).max()))
 
-    # 3. magCal reaches the TEM images: find it from the focal series alone
+    # 3. magCal reaches the TEM images: find it from the focal series alone (a fresh TEM-view process for every value,
+    #    see twin._same_magnification), and compare with the first, STEM-only estimate
     scan = []
-    for m in np.linspace(prof["magCal"] - 0.006, prof["magCal"] + 0.006, 7):
+    for m in np.linspace(prof["magCal"] - 6e-5, prof["magCal"] + 6e-5, 7):
         sims = T.sim_tem({**prof, "magCal": float(m)})
         scan.append((float(m), sum(PX.deviance(d, s) for d, s in zip(data["series"], sims))))
     x, y = np.array(scan).T
-    c = np.polyfit(x, y, 2)
-    m_tem = -c[1] / (2 * c[0])
+    c = np.polyfit(x - prof["magCal"], y, 2)
+    m_tem = prof["magCal"] - c[1] / (2 * c[0])
+    steps = fit.get("magnification_steps") or [{}]
     out["magcal_from_tem"] = dict(scan=scan, magCal_tem=float(m_tem), sd=float(math.sqrt(2 / (2 * c[0]))),
-                                  magCal_stem=prof["magCal"], sd_stem=fit["sd"]["magCal"])
+                                  magCal_final=prof["magCal"], sd_final=fit["sd"]["magCal"], magCal_stem_first=steps[0].get("start"))
 
     # 4. thickness does not change the twin's HAADF image
     th = {}

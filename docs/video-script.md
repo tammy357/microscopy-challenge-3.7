@@ -1,39 +1,48 @@
 # Two-minute video
 
-Shot list in brackets. About 290 spoken words, two minutes at a calm pace. The figures are in `docs/`; the last shot is the
-"Calibration (3.7)" tab of the Referee Court page.
+Shot list in brackets. About 300 spoken words, two minutes at a calm pace. The figures are in `docs/`; the last shot is the
+"Calibration (3.7)" tab of the Referee Court page (<https://tammy357.github.io/microscopy-challenge-3.9/court/>, or
+`cd docs && python3 -m http.server 8000` in the 3.9 repository, then <http://localhost:8000/court/>).
 
 ---
 
 **[Screen: the top row of `docs/fit.png`, the three mystery images]**
 
 Here is half a megabyte of images from a mystery microscope: a focal series of gold, a diffraction pattern, and a dark-field image of
-strontium titanate. The challenge is to recover eleven hidden instrument parameters.
+strontium titanate. The job is to recover eleven hidden settings.
 
 **[Screen: all of `docs/fit.png`]**
 
 I fit every image pixel by pixel, rendering the same acquisitions in TEM-view and comparing them with the data's own counting noise. At
-our answer, what is left over is pure noise in all three. The twin reproduces the data.
+our answer, what is left over is pure noise in all three.
 
 **[Screen: left panel of `docs/identifiability.png`]**
 
-Before fitting, I wrote down a prediction from the twin's source code: two of the eleven parameters, chromatic aberration and energy
-spread, cannot be separated, because TEM-view only uses them through one combination, the focal spread. It held. Along this curve the
-images are identical, pixel for pixel. So nobody can recover Cc and dE from this data. We report the focal spread, and submit the point
-on the curve with the best expected score.
+Before fitting, I wrote down a prediction from the twin's code: chromatic aberration and energy spread can't be separated, because
+TEM-view only uses them through one combination, the focal spread. It held. Along this curve the images are identical, pixel for pixel,
+so we report the focal spread and submit the point with the best expected score.
+
+**[Screen: `docs/cache.png`]**
+
+Then my own synthetic test caught something. TEM-view caches its atomic potentials with the pixel size rounded, so in one session the
+same settings can give a different image depending on what you simulated before. That's the red staircase. With a fresh twin for every
+value, the black curve, the minimum sits right on the truth.
 
 **[Screen: `docs/synthetic.png`]**
 
-On synthetic instruments with known answers, scored with the organisers' own scorer, the other nine come back almost exactly.
+With that fixed, the magnification comes back to a few parts per million, and the uncertainties match the real errors.
+
+**[Screen: `docs/trackb.png`]**
+
+For real data, I used the organisers' own graphene video, with carbon bonds as the ruler. The frames cover 8.1 nanometres, not the 16
+they're labelled with. The scan distortion changes from frame to frame, and TEM-view can't match this microscope's sharpness or its
+silicon contrast at any setting.
 
 **[Screen: `docs/crossexam.png`]**
 
-Then the cross-examination. In our other entry, we found six places where TEM-view leaves out physics, and built a repaired twin. Here it
-stands in for a real microscope. Calibrating its data with TEM-view as shipped, the geometry comes back right. But the focal spread comes
-out two and a half times too large, the illumination angle collapses, and the source size swallows the probe's missing chromatic blur.
-And the misfit gives it away: the residual is no longer noise.
+Last, my repaired twin from the other entry stood in for a microscope with the missing physics. Calibrated with TEM-view as shipped,
+the geometry comes back right, but the focal spread comes out two and a half times too large, and the misfit gives it away.
 
 **[Screen: the Referee Court page, Calibration tab, moving the slider along the curve]**
 
-So with this twin, you can trust the geometry, and you should check the coherence. Everything is open, and you can walk along that curve
-yourself.
+So with this twin, trust the geometry and check the coherence. Everything is open, and you can walk along that curve yourself.
