@@ -28,19 +28,28 @@ def per_pixel(dev, data):
 
 
 # ----------------------------------------------------------------------------------------------- STEM
+BIG = 1e30  # outside the range TEM-view accepts
+
+
 def stem_dev(data, profile, q):
     mag, asp, shear, src = q
+    if not (0.5 < mag < 2 and 0.7 < asp < 1.3 and -10 < shear < 10 and 0.05 <= src <= 5):
+        return BIG
     pr = {**profile, "magCal": float(mag), "scanAspect": float(asp), "scanShear": float(shear), "sourceSize": float(src)}
     return deviance(data, T.sim_stem(pr))
 
 
 def fit_stem(data, profile, x0=None):
+    """The scan geometry and the source size. The specimen holds more than one lattice orientation, so a first guess
+    from Fourier peaks is unreliable; instead each parameter is scanned on a coarse grid against the image itself (the
+    basin of the right answer is wide: a 1 % scale error moves the edge columns by a tenth of a lattice period), and
+    then all four are refined together."""
     if x0 is None:
-        lat = E.fit_lattice(data)
-        x0 = [abs(lat["magCal"]), abs(lat["scanAspect"]), lat["scanShear"] * (1 if lat["scanAspect"] > 0 else -1)]
-        # source size: a short scan with the geometry held
-        devs = [(stem_dev(data, profile, (*x0, s)), s) for s in np.arange(0.4, 1.55, 0.1)]
-        x0 = [*x0, min(devs)[1]]
+        x0 = [1.0, 1.0, 0.0, 0.8]
+        grids = [np.arange(0.92, 1.0801, 0.01), np.arange(0.95, 1.0501, 0.01), np.arange(-3.0, 3.01, 0.5), np.arange(0.4, 1.51, 0.1)]
+        for i, g in enumerate(grids):
+            best = min((stem_dev(data, profile, [*x0[:i], float(v), *x0[i + 1:]]), float(v)) for v in g)
+            x0[i] = best[1]
     f = lambda q: stem_dev(data, profile, q)
     simplex = [x0, [x0[0] + 0.004, *x0[1:]], [x0[0], x0[1] + 0.004, *x0[2:]], [*x0[:2], x0[2] + 0.2, x0[3]], [*x0[:3], x0[3] + 0.08]]
     sol = optimize.minimize(f, x0, method="Nelder-Mead", options=dict(initial_simplex=simplex, xatol=1e-5, fatol=1e-3, maxiter=500))
@@ -53,6 +62,8 @@ def fit_stem(data, profile, x0=None):
 def diff_dev(data, profile, q):
     cl, e1, e2 = q
     e = math.hypot(e1, e2)
+    if not (0.5 < cl < 2 and e <= 0.2):
+        return BIG
     ang = math.degrees(0.5 * math.atan2(e2, e1))
     pr = {**profile, "camLCal": float(cl), "ellip": float(e), "ellipAng": float(ang)}
     return deviance(data, T.sim_diffraction(pr))
@@ -90,7 +101,10 @@ def tem_profile(profile, q):
 
 
 def tem_dev(series, profile, defoci, q):
-    sims = T.sim_tem(tem_profile(profile, q), defoci)
+    pr = tem_profile(profile, q)
+    if not (0.01 <= pr["CsUnc"] <= 10 and 0.005 <= pr["convTEM"] <= 2 and 0.1 <= pr["Cc"] <= 10):
+        return BIG
+    sims = T.sim_tem(pr, defoci)
     return sum(deviance(d, s) for d, s in zip(series, sims))
 
 

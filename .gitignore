@@ -2,3 +2,6 @@ external/
 __pycache__/
 *.pyc
 .cache/
+logs/
+results/old/
+results/crossexam_data.npz
