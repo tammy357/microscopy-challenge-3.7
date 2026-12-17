@@ -39,7 +39,10 @@ the cache trap, all from the recorded results here. Or run everything in Colab:
 - Track B on real data: the organisers' own HAADF video of Si-doped graphene, with graphene's 1.42 Å bonds as the ruler. It shows
   that the frames cover 8.1 nm, not the 16 nm they are labelled with, that the real scan distortion changes from frame to frame by more
   than the challenge's tolerance, and that TEM-view cannot match this microscope's sharpness or its Si/C contrast at any setting. What
-  a profile can hold is in [`trackb-graphene.profile.json`](trackb-graphene.profile.json).
+  a profile can hold is in [`trackb-graphene.profile.json`](trackb-graphene.profile.json). Our code checks the literature behind it
+  through Valency MCP Bond, and that check caught a citation we had copied from the challenge materials with the wrong authors.
+- Every value comes with an expanded uncertainty, an uncertainty budget and a traceability statement in a
+  [calibration certificate](docs/calibration-certificate.md), and the submitted profile carries TEM-view's own calibration records.
 - Then the cross-examination. We recorded the same acquisitions on our repaired twin from the 3.9 audit, which puts back six pieces of
   physics TEM-view leaves out, and calibrated that data with TEM-view as shipped. The geometry comes back right, but the focal spread
   comes back 2.4 times too large, the illumination angle collapses to its lower limit, and the STEM source size is 0.22 Å too large.
