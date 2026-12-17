@@ -18,15 +18,15 @@ our answer, what is left over is pure noise in all three.
 
 **[Screen: left panel of `docs/identifiability.png`]**
 
-Before fitting, I wrote down a prediction from the twin's code: chromatic aberration and energy spread can't be separated, because
-TEM-view only uses them through one combination, the focal spread. It held. Along this curve the images are identical, pixel for pixel,
-so we report the focal spread and submit the point with the best expected score.
+Before fitting, I predicted from the twin's code that chromatic aberration and energy spread can't be separated: TEM-view only uses
+them through the focal spread. It held. Along this curve the images are identical, so we report the focal spread and submit the point
+with the best expected score.
 
 **[Screen: `docs/cache.png`]**
 
-Then my own synthetic test caught something. TEM-view caches its atomic potentials with the pixel size rounded, so in one session the
-same settings can give a different image depending on what you simulated before. That's the red staircase. With a fresh twin for every
-value, the black curve, the minimum sits right on the truth.
+Then my own synthetic test caught a trap. TEM-view caches its atomic potentials with the pixel size rounded, so in one session the same
+settings can give a different image, depending on what came before. That's the red staircase. With a fresh twin for every value, the
+minimum sits right on the truth.
 
 **[Screen: `docs/synthetic.png`]**
 
