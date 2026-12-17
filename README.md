@@ -22,8 +22,9 @@ check the literature that track B leans on ([`calib37/sources.py`](calib37/sourc
 
 **See it in your browser:** the [calibration tab of the Referee Court](https://tammy357.github.io/microscopy-challenge-3.9/court/#calib),
 a static page from our 3.9 entry, shows the answer with its uncertainties, lets you walk along the curve the data cannot see, and plots
-the cache trap, all from the recorded results here. Its "Ask the record" box finds the answer to a question in plain words, such as
-"why can't Cc and dE be recovered?", among those results. Or run everything in Colab:
+the cache trap, all from the recorded results here. Its ask box puts a question in plain words, such as "why can't Cc and dE be
+recovered?", to Claude, which answers from those recorded results and cites them; the page's own code then checks every number in the
+answer against the entry it cites. Or run everything in Colab:
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tammy357/microscopy-challenge-3.7/blob/main/notebooks/calibrate_mystery_A.ipynb)
 
 ## In short
@@ -143,7 +144,9 @@ Ordinary use never meets this, because TEM-view's field-of-view control moves in
 magnification by exactly such tiny amounts, a local optimiser stops on whichever step edge it meets, and other parameters (the
 illumination angle above all) bend to fit the wrong field. Our pipeline now starts a fresh TEM-view process whenever the magnification
 changes ([`calib37/twin.py`](calib37/twin.py)). For TEM-view itself the fix is one line, keying the cache with the full-precision pixel
-size; it is issue 4 in [`docs/issue-draft.md`](docs/issue-draft.md).
+size; it is issue 4 in [`docs/issue-draft.md`](docs/issue-draft.md), and our 3.9 audit reports it as
+[finding 7](https://github.com/tammy357/microscopy-challenge-3.9/blob/main/findings/07-cache-history.md), with a short reproduction:
+in one session, a TEM image asked for at magCal 0.96885 right after 0.96876 is the 0.96876 image, bit for bit.
 
 ## How well does it work? Synthetic mystery instruments
 
