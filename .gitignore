@@ -5,3 +5,4 @@ __pycache__/
 logs/
 results/old/
 results/crossexam_data.npz
+results/crossexam_*_data.npz

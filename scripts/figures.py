@@ -144,9 +144,10 @@ def fig_crossexam():
     ax.set_yticks(y); ax.set_yticklabels([NAMES[k] for k in keys])
     ax.set_xlabel("shift of the calibrated value, in units of the challenge's tolerance (dashed: one tolerance)")
     D = cx["rows"]["focal_spread_A"]
-    ax.set_title(f"A microscope with the six physics fixes, calibrated with TEM-view as shipped (focal spread shifts {D['shift'] / D['truth'] * 100:+.1f} %)")
+    ax.set_title(f"A microscope with the six physics fixes, calibrated with TEM-view as shipped: focal spread {D['fitted'] / D['truth']:.1f} times too large")
+    unit = {"CsUnc": " mm", "convTEM": " mrad", "sourceSize": " Å", "ellipAng": "°", "scanShear": "°"}
     for yi, s, k in zip(y, shift, keys):
-        ax.text(s + (0.08 if s >= 0 else -0.08), yi, f"{cx['rows'][k]['shift']:+.4g}", va="center", ha="left" if s >= 0 else "right", fontsize=6.5)
+        ax.text(s + (0.08 if s >= 0 else -0.08), yi, f"{cx['rows'][k]['shift']:+.2g}{unit.get(k, '')}", va="center", ha="left" if s >= 0 else "right", fontsize=6.5)
     lim = max(2.5, max(abs(s) for s in shift) * 1.25)
     ax.set_xlim(-lim, lim)
     fig.tight_layout()

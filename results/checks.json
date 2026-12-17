@@ -1,0 +1,164 @@
+{
+ "cc_de": {
+  "ridge": [
+   {
+    "dE": 0.3,
+    "Cc": 2.1516950872030076,
+    "deviance": 251713.39333553592,
+    "in_range": true
+   },
+   {
+    "dE": 0.5,
+    "Cc": 1.8873037080877728,
+    "deviance": 251713.39333553592,
+    "in_range": true
+   },
+   {
+    "dE": 0.7,
+    "Cc": 1.6267563576160646,
+    "deviance": 251713.39333553592,
+    "in_range": true
+   },
+   {
+    "dE": 0.9,
+    "Cc": 1.4038745810524265,
+    "deviance": 251713.39333553592,
+    "in_range": true
+   },
+   {
+    "dE": 1.2,
+    "Cc": 1.1452972343046925,
+    "deviance": 251713.39333553592,
+    "in_range": true
+   }
+  ],
+  "across": [
+   {
+    "Cc_factor": 0.9,
+    "focal_spread_A": 34.95204117354417,
+    "deviance": 253404.4809075031
+   },
+   {
+    "Cc_factor": 0.95,
+    "focal_spread_A": 36.89382123874107,
+    "deviance": 252149.0568124316
+   },
+   {
+    "Cc_factor": 1.0,
+    "focal_spread_A": 38.83560130393797,
+    "deviance": 251713.39353026485
+   },
+   {
+    "Cc_factor": 1.05,
+    "focal_spread_A": 40.777381369134865,
+    "deviance": 252173.73476984212
+   },
+   {
+    "Cc_factor": 1.1,
+    "focal_spread_A": 42.71916143433177,
+    "deviance": 253599.03537487448
+   }
+  ],
+  "max_abs_image_difference_same_D": 0.0
+ },
+ "magcal_from_tem": {
+  "scan": [
+   [
+    0.9628,
+    2453899.89135301
+   ],
+   [
+    0.9648,
+    1292045.7874991994
+   ],
+   [
+    0.9668,
+    511157.93969166523
+   ],
+   [
+    0.9688,
+    251713.39353026485
+   ],
+   [
+    0.9708,
+    563151.645202437
+   ],
+   [
+    0.9728,
+    1384017.2950162527
+   ],
+   [
+    0.9748,
+    2575602.6090872344
+   ]
+  ],
+  "magCal_tem": 0.96871379874364,
+  "sd": 4.007858318511e-06,
+  "magCal_stem": 0.9688,
+  "sd_stem": 1.6126576920007922e-05
+ },
+ "haadf_thickness": {
+  "max_rel_difference_5_vs_40nm": 1.0858952951523137e-07,
+  "mean_ratio_40_over_5": 0.9999999376184434
+ },
+ "visibility": {
+  "chi2_one_tolerance": {
+   "CsUnc": {
+    "tem": 1301637.7086251194,
+    "diffraction": 0.0,
+    "stem": 0.0
+   },
+   "Cc": {
+    "tem": 4304.074380244215,
+    "diffraction": 0.0,
+    "stem": 0.0
+   },
+   "dE": {
+    "tem": 2473.485952633025,
+    "diffraction": 0.0,
+    "stem": 0.0
+   },
+   "convTEM": {
+    "tem": 7539.700853422551,
+    "diffraction": 0.0,
+    "stem": 0.0
+   },
+   "magCal": {
+    "tem": 8437399.71496813,
+    "diffraction": 0.0,
+    "stem": 155403.74952561982
+   },
+   "camLCal": {
+    "tem": 0.0,
+    "diffraction": 180225.82966640408,
+    "stem": 23.675944013143727
+   },
+   "ellip": {
+    "tem": 0.0,
+    "diffraction": 18536.095193873523,
+    "stem": 0.0
+   },
+   "ellipAng": {
+    "tem": 0.0,
+    "diffraction": 69550.44286901555,
+    "stem": 0.0
+   },
+   "sourceSize": {
+    "tem": 0.0,
+    "diffraction": 0.0,
+    "stem": 45454.67006185252
+   },
+   "scanAspect": {
+    "tem": 0.0,
+    "diffraction": 0.0,
+    "stem": 69343.58370540041
+   },
+   "scanShear": {
+    "tem": 0.0,
+    "diffraction": 0.0,
+    "stem": 76752.46001726645
+   }
+  },
+  "cos_tem_change_Cc_vs_dE": 0.999995179847608
+ }
+}

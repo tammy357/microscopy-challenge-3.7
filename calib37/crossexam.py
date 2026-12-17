@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 
 
-def generate(root, out, profile_path, seed):
+def generate(root, out, profile_path, seed, reality="the repaired twin (six physics fixes)"):
     os.environ["TEMVIEW_ROOT"] = str(Path(root).resolve())
     from . import twin as T
     truth = json.loads(Path(profile_path).read_text())
@@ -30,11 +30,11 @@ def generate(root, out, profile_path, seed):
     rng = np.random.default_rng(seed)
     np.savez_compressed(out, series=np.array([T.noisy(x, rng) for x in T.sim_tem(pr)]), defoci=np.array(T.DEFOCI),
                         diffraction=T.noisy(T.sim_diffraction(pr), rng), stem=T.noisy(T.sim_stem(pr), rng),
-                        truth=json.dumps({k: truth[k] for k in T.FIT}), root=str(root))
+                        truth=json.dumps({k: truth[k] for k in T.FIT}), root=str(root), reality=reality)
     print("wrote", out)
 
 
-def fit(data_path):
+def fit(data_path, tag="all"):
     from . import estimate as E
     from . import run as R
     from . import twin as T
@@ -47,10 +47,10 @@ def fit(data_path):
     rows = {k: dict(truth=truth[k], fitted=mine[k], shift=mine[k] - truth[k], sd=out["sd"].get(k)) for k in T.FIT}
     rows["focal_spread_A"] = dict(truth=D_true, fitted=out["tem"]["focal_spread_A"], shift=out["tem"]["focal_spread_A"] - D_true,
                                   sd=out["sd"].get("focal_spread_A"))
-    res = dict(reality="the repaired twin (six physics fixes)", calibrated_with="TEM-view as shipped", rows=rows,
+    res = dict(reality=str(z["reality"]) if "reality" in z.files else "the repaired twin (six physics fixes)", calibrated_with="TEM-view as shipped", rows=rows,
                deviance_per_px={k: out[k]["deviance_per_px"] for k in ("tem", "stem", "diffraction")},
                score=R.SCORE.score(mine, truth))
-    (RES / "crossexam.json").write_text(json.dumps(res, indent=1) + "\n")
+    (RES / ("crossexam.json" if tag == "all" else f"crossexam_{tag}.json")).write_text(json.dumps(res, indent=1) + "\n")
     for k, v in rows.items():
         print(f"{k:>15}: truth {v['truth']:.4f} fitted {v['fitted']:.4f} shift {v['shift']:+.4f} (sd {v['sd'] if v['sd'] is None else round(v['sd'], 5)})")
     print("deviance per pixel", res["deviance_per_px"])
@@ -64,5 +64,7 @@ if __name__ == "__main__":
     ap.add_argument("--profile", default=str(RES / "mystery-A.profile.json"))
     ap.add_argument("--data", default=str(RES / "crossexam_data.npz"))
     ap.add_argument("--seed", type=int, default=5)
+    ap.add_argument("--tag", default="all")
+    ap.add_argument("--reality", default="the repaired twin (six physics fixes)")
     a = ap.parse_args()
-    generate(a.root, a.out, a.profile, a.seed) if a.what == "generate" else fit(a.data)
+    generate(a.root, a.out, a.profile, a.seed, a.reality) if a.what == "generate" else fit(a.data, a.tag)

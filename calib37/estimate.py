@@ -149,3 +149,23 @@ def split_focal_spread(D, D_sd, allowed, tol=dict(Cc=0.15, dE=0.08), n=200000, s
     # posterior spread along the ridge, for an honest interval
     q = lambda x: [float(np.interp(p, np.cumsum(wts[np.argsort(x)]), np.sort(x))) for p in (0.16, 0.5, 0.84)]
     return dict(Cc=float(c), dE=float(e), expected_mean_score_of_pair=s, Cc_posterior_16_50_84=q(Cc), dE_posterior_16_50_84=q(dE))
+
+
+def ridge_expected_scores(D, D_sd, allowed, tol=dict(Cc=0.15, dE=0.08), n=200000, seed=0, points=61):
+    """Expected challenge score for Cc and for dE at points along the curve of constant focal spread, with Cc and dE
+    uniform over the allowed ranges and the measured D as the only information."""
+    rng = np.random.default_rng(seed)
+    Cc = rng.uniform(*allowed["Cc"], n)
+    dE = rng.uniform(*allowed["dE"], n)
+    Dm = np.array([focal_spread(c, e) for c, e in zip(Cc, dE)])
+    w = np.exp(-0.5 * ((Dm - D) / max(D_sd, 1e-3)) ** 2)
+    w /= w.sum()
+    out = []
+    for e in np.linspace(*allowed["dE"], points):
+        c = D / focal_spread(1.0, e)
+        if not (allowed["Cc"][0] <= c <= allowed["Cc"][1]):
+            continue
+        sc = float(np.sum(w * 100 * np.exp(-np.abs(Cc - c) / tol["Cc"])))
+        se = float(np.sum(w * 100 * np.exp(-np.abs(dE - e) / tol["dE"])))
+        out.append(dict(dE=float(e), Cc=float(c), score_Cc=sc, score_dE=se))
+    return out
